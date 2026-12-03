@@ -313,6 +313,12 @@
             transform: translateY(0);
         }
 
+        /* ФИКС: Отключаем анимацию для формы, чтобы она не пропадала */
+        .no-anim {
+            opacity: 1 !important;
+            transform: none !important;
+        }
+
         /* ========================================= */
         /* АДАПТИВ ПОД ТЕЛЕФОНЫ                      */
         /* ========================================= */
@@ -451,14 +457,13 @@
         </div>
     </section>
 
-    <!-- Секция Вступления (ФОРМА) -->
-    <section id="join" class="fade-in">
+    <!-- Секция Вступления (ФОРМА) - добавили класс no-anim -->
+    <section id="join" class="no-anim">
         <h2 class="section-title">Вступить в команду</h2>
         <p style="color: #888; margin-bottom: 30px; font-size: 18px;">
             Заполни заявку, и мы свяжемся с тобой, если ты нам подходишь. Удачи!
         </p>
         
-        <!-- ФОРМА ВСТАВЛЕНА ЖЕСТКО, БЕЗ CSS-КЛАССОВ, ЧТОБЫ ТОЧНО РАБОТАЛА -->
         <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScpEBWa7tiQYcZBPkg11QtVTMPZitf-KBB9UaH3ODtAkbcRFg/viewform?embedded=true" width="100%" height="2300" frameborder="0" marginheight="0" marginwidth="0">Загрузка…</iframe>
         
     </section>
@@ -503,7 +508,7 @@
         const observer = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.classList.add('visible');
+                    entry.target.classList.add('visible');
                     observer.unobserve(entry.target);
                 }
             });
