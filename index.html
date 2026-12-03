@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Puzzo Team | Esports</title>
     
-    <!-- Подключаем шрифты -->
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
     
     <style>
@@ -25,7 +24,7 @@
             background-color: var(--bg-color);
             color: var(--text-main);
             line-height: 1.6;
-            overflow-x: hidden; /* Защита от горизонтального скролла при анимациях */
+            overflow-x: hidden;
         }
 
         /* Навигация */
@@ -40,7 +39,7 @@
             top: 0;
             z-index: 1000;
             border-bottom: 1px solid var(--border-color);
-            backdrop-filter: blur(10px); /* Легкое размытие фона под меню */
+            backdrop-filter: blur(10px);
         }
 
         .logo {
@@ -51,11 +50,22 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            flex-shrink: 0;
         }
 
         .nav-logo { height: 35px; width: auto; }
         .logo span { color: var(--accent-blue); }
-        nav ul { list-style: none; display: flex; gap: 30px; }
+        
+        nav ul { 
+            list-style: none; 
+            display: flex; 
+            gap: 30px; 
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+
+        nav ul::-webkit-scrollbar { display: none; }
 
         nav a {
             color: var(--text-main);
@@ -65,6 +75,7 @@
             font-weight: 600;
             letter-spacing: 1px;
             transition: color 0.3s;
+            flex-shrink: 0;
         }
 
         nav a:hover { color: var(--accent-blue); }
@@ -289,9 +300,16 @@
             letter-spacing: 1px;
         }
 
-        /* ========================================= */
-        /* АНИМАЦИИ ПРИ ПРОКРУТКЕ                    */
-        /* ========================================= */
+        /* Стили для встроенной формы */
+        .form-embed {
+            width: 100%;
+            height: 1200px;
+            border: 0;
+            background: transparent;
+            border-radius: 8px;
+        }
+
+        /* Анимации */
         .fade-in {
             opacity: 0;
             transform: translateY(40px);
@@ -308,30 +326,34 @@
         /* АДАПТИВ ПОД ТЕЛЕФОНЫ                      */
         /* ========================================= */
         @media (max-width: 768px) {
-            /* УМЕНЬШАЕМ ШАПКУ */
             nav { 
+                flex-direction: row;
                 padding: 10px 15px; 
-                flex-direction: column; 
-                gap: 8px; 
+                justify-content: flex-start;
+                gap: 15px;
             }
-            .logo { font-size: 20px; gap: 8px; }
-            .nav-logo { height: 25px; }
-            nav ul { gap: 10px; }
-            nav a { font-size: 12px; }
+            
+            .logo { font-size: 18px; gap: 5px; }
+            .nav-logo { height: 20px; }
+            
+            nav ul { 
+                gap: 15px;
+                overflow-x: auto; 
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 5px;
+            }
+            
+            nav a { font-size: 12px; padding: 5px 0; }
 
-            /* ФОТО КОМАНДЫ НА ТЕЛЕФОНЕ */
             header {
-                /* Центрируем фото, чтобы лиц было видно */
                 background-position: center 30%; 
-                /* Делаем блок ниже, чтобы убрать пустоту */
-                height: 65vh; 
-                padding-top: 100px;
+                height: 70vh; 
+                padding-top: 80px;
             }
             .hero-content h1 { font-size: 45px; }
             .hero-content p { font-size: 14px; padding: 0 15px; }
             .btn { padding: 12px 30px; font-size: 14px; }
 
-            /* Карточки цветные без наведения */
             .player-img {
                 filter: grayscale(0%) contrast(1.1) !important; 
                 height: 350px;
@@ -348,6 +370,10 @@
                 text-align: center;
             }
             .socials a { padding: 10px 15px; font-size: 14px; }
+
+            .form-embed {
+                height: 1500px; 
+            }
         }
     </style>
 </head>
@@ -365,24 +391,25 @@
             <li><a href="#achievements">Достижения</a></li>
             <li><a href="#merch">Мерч</a></li>
             <li><a href="#sponsors">Спонсоры</a></li>
+            <li><a href="#join">Вступить</a></li>
             <li><a href="#contact">Контакты</a></li>
         </ul>
     </nav>
 
-    <!-- Главный экран (без анимации прокрутки, он и так виден) -->
+    <!-- Главный экран -->
     <header id="home">
         <div class="hero-content">
             <h1>PUZZO <span>TEAM</span></h1>
             <p>Профессиональная киберспортивная организация. Победители Major Paris 2023.</p>
-            <a href="#contact" class="btn">Связаться с нами</a>
+            <!-- КНОПКА ИЗМЕНЕНА -->
+            <a href="#join" class="btn">Оставить заявку</a>
         </div>
     </header>
 
-    <!-- Состав (добавлен класс fade-in) -->
+    <!-- Состав -->
     <section id="team" class="fade-in">
         <h2 class="section-title">Наш Состав</h2>
         <div class="team-grid">
-            <!-- Карточка Zhorik -->
             <div class="player-card">
                 <div class="player-img" style="background-image: url('zhorik.png');"></div>
                 <div class="player-info">
@@ -390,8 +417,6 @@
                     <p>Captain / IGL</p>
                 </div>
             </div>
-            
-            <!-- Карточка Pozzi -->
             <div class="player-card">
                 <div class="player-img" style="background-image: url('pozzi.png');"></div>
                 <div class="player-info">
@@ -402,7 +427,7 @@
         </div>
     </section>
 
-    <!-- Достижения (добавлен класс fade-in) -->
+    <!-- Достижения -->
     <section id="achievements" class="fade-in">
         <h2 class="section-title">Наши Победы</h2>
         <div class="achievements-list">
@@ -416,7 +441,7 @@
         </div>
     </section>
 
-    <!-- Мерч (добавлен класс fade-in) -->
+    <!-- Мерч -->
     <section id="merch" class="fade-in">
         <h2 class="section-title">Официальный Мерч</h2>
         <div class="merch-container">
@@ -429,7 +454,7 @@
         </div>
     </section>
 
-    <!-- Спонсоры (добавлен класс fade-in) -->
+    <!-- Спонсоры -->
     <section id="sponsors" class="fade-in">
         <h2 class="section-title">Наши Партнеры</h2>
         <div class="sponsors-grid">
@@ -440,7 +465,20 @@
         </div>
     </section>
 
-    <!-- Контакты (добавлен класс fade-in) -->
+    <!-- Секция Вступления -->
+    <section id="join" class="fade-in">
+        <h2 class="section-title">Вступить в команду</h2>
+        <p style="color: #888; margin-bottom: 30px; font-size: 18px;">
+            Заполни заявку, и мы свяжемся с тобой, если ты нам подходишь. Удачи!
+        </p>
+        
+        <!-- ВСТАВЬ СЮДА СВОЙ КОД ОТ GOOGLE FORMS -->
+        <!-- Обязательно проверь, чтобы у тега iframe был class="form-embed" -->
+        <iframe class="form-embed" src="<iframe src="https://docs.google.com/forms/d/e/1FAIpQLScpEBWa7tiQYcZBPkg11QtVTMPZitf-KBB9UaH3ODtAkbcRFg/viewform?embedded=true" width="640" height="2155" frameborder="0" marginheight="0" marginwidth="0">Загрузка…</iframe>" frameborder="0" marginheight="0" marginwidth="0">Загрузка…</iframe>
+        
+    </section>
+
+    <!-- Контакты -->
     <section id="contact" class="fade-in">
         <h2 class="section-title">Свяжитесь с нами</h2>
         <div class="socials">
@@ -457,7 +495,7 @@
     </footer>
 
     <script>
-        // 1. Плавная прокрутка для меню
+        // Плавная прокрутка
         document.querySelectorAll('nav a').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -470,23 +508,22 @@
             });
         });
 
-        // 2. Скрипт для анимации при прокрутке (Intersection Observer)
+        // Анимации при прокрутке
         const observerOptions = {
             root: null,
             rootMargin: '0px',
-            threshold: 0.15 // Секция начнет появляться, когда покажется на 15%
+            threshold: 0.15
         };
 
         const observer = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target); // Анимация сработает только один раз
+                    entry.classList.add('visible');
+                    observer.unobserve(entry.target);
                 }
             });
         }, observerOptions);
 
-        // Находим все элементы с классом fade-in и подписываемся на них
         document.querySelectorAll('.fade-in').forEach(el => {
             observer.observe(el);
         });
