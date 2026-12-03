@@ -287,10 +287,9 @@
         }
 
         /* ========================================= */
-        /* АДАПТИВ ПОД ТЕЛЕФОНЫ (ГЛАВНЫЕ ИСПРАВЛЕНИЯ) */
+        /* АДАПТИВ ПОД ТЕЛЕФОНЫ */
         /* ========================================= */
         @media (max-width: 768px) {
-            /* Меню */
             nav { 
                 padding: 15px 20px; 
                 flex-direction: column; 
@@ -305,19 +304,19 @@
                 font-size: 50px; 
             }
 
-            /* Чтобы фото команды на телефоне было видно целиком */
+            /* ГЛАВНОЕ ИСПРАВЛЕНИЕ ФОТО НА ТЕЛЕФОНЕ */
             header {
-                background-position: center 20%; /* Смещаем фокус, чтобы были видны лица */
-                height: 90vh; /* Чуть уменьшаем высоту для мобильных */
+                background-size: contain; /* Фото вписывается целиком, без обрезки */
+                background-color: #050505; /* Черный фон по бокам */
+                background-position: center 15%; /* Чуть выше центра */
+                height: 80vh; 
             }
 
-            /* Чтобы карточки игроков были ЦВЕТНЫМИ без наведения мышки */
             .player-img {
-                filter: grayscale(0%) contrast(1.1) !important; /* Принудительно делаем цветными */
+                filter: grayscale(0%) contrast(1.1) !important; 
                 height: 350px;
             }
 
-            /* Отступы и размеры */
             section { 
                 padding: 60px 20px; 
             }
@@ -327,7 +326,7 @@
             .sponsor-card { 
                 padding: 20px 30px; 
                 font-size: 18px; 
-                flex: 1 1 40%; /* Спонсоры в 2 колонки на телефоне */
+                flex: 1 1 40%; 
                 text-align: center;
             }
             .socials a {
@@ -395,6 +394,7 @@
             <div class="achievement">
                 <span class="trophy">🏆</span>
                 <div>
+                    <!-- Дата мажора НЕ ИЗМЕНЕНА -->
                     <h4>1 Место</h4>
                     <p>Major Paris 2023 — Champions</p>
                 </div>
@@ -408,7 +408,8 @@
         <div class="merch-container">
             <img src="merch.png" alt="Puzzo Team Jersey" class="merch-img">
             <div class="merch-text">
-                <h3>Игровая джерси 2024</h3>
+                <!-- ГОД ИЗМЕНЕН НА 2026 -->
+                <h3>Игровая джерси 2026</h3>
                 <p>Официальная форма Puzzo Team. Черно-синий дизайн с логотипом организации и спонсорами.</p>
                 <a href="#" class="btn-outline">Купить</a>
             </div>
@@ -439,7 +440,8 @@
     </section>
 
     <footer>
-        <p>&copy; 2024 Puzzo Team. Все права защищены.</p>
+        <!-- ГОД ИЗМЕНЕН НА 2026 -->
+        <p>&copy; 2026 Puzzo Team. Все права защищены.</p>
     </footer>
 
     <script>
