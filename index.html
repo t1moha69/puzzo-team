@@ -6,56 +6,200 @@
     <title>Puzzo Team | Esports</title>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
-        :root { --bg-color: #050505; --card-bg: #111111; --text-main: #ffffff; --accent-blue: #0055ff; --border-color: #222222; }
+        :root {
+            --bg-color: #050505;
+            --card-bg: #111111;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+            --accent-blue: #0055ff;
+            --border-color: #222222;
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Roboto', sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; }
+        body { font-family: 'Roboto', sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
         
-        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 50px; background: rgba(5, 5, 5, 0.95); position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid var(--border-color); }
-        .logo-link { font-family: 'Oswald', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: 2px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-main); }
-        .nav-logo { height: 35px; }
+        /* --- НАВИГАЦИЯ --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 50px; background: rgba(5, 5, 5, 0.95);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            transition: background 0.3s ease;
+        }
+        .logo-link {
+            font-family: 'Oswald', sans-serif; font-size: 26px; font-weight: 700;
+            letter-spacing: 2px; display: flex; align-items: center; gap: 10px;
+            text-decoration: none; color: var(--text-main);
+            transition: all 0.3s ease;
+        }
+        .logo-link:hover { color: var(--accent-blue); text-shadow: 0 0 10px rgba(0, 85, 255, 0.5); }
+        .nav-logo { height: 35px; transition: transform 0.3s ease; }
+        .logo-link:hover .nav-logo { transform: scale(1.1); }
+        
         nav ul { list-style: none; display: flex; gap: 30px; }
-        nav a { color: var(--text-main); text-decoration: none; text-transform: uppercase; font-size: 14px; font-weight: 600; }
+        nav a {
+            color: var(--text-main); text-decoration: none;
+            text-transform: uppercase; font-size: 14px; font-weight: 600;
+            position: relative; padding-bottom: 5px;
+            transition: color 0.3s ease;
+        }
+        /* Анимация подчеркивания в меню */
+        nav a::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: 0; left: 0; background-color: var(--accent-blue);
+            transition: width 0.3s ease;
+        }
         nav a:hover { color: var(--accent-blue); }
+        nav a:hover::after { width: 100%; }
 
-        header { height: 100vh; display: flex; justify-content: center; align-items: center; text-align: center; background: linear-gradient(rgba(5,5,5,0.3), rgba(5,5,5,0.9)), url('team.png') no-repeat top center/cover; padding-top: 80px; }
-        .hero-content h1 { font-family: 'Oswald', sans-serif; font-size: 80px; font-weight: 700; margin-bottom: 10px; text-transform: uppercase; text-shadow: 0 4px 10px rgba(0,0,0,0.8); }
-        .hero-content h1 span { color: var(--accent-blue); }
-        .hero-content p { font-size: 18px; margin-bottom: 40px; color: #ddd; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
-        .btn { display: inline-block; padding: 15px 40px; background-color: var(--accent-blue); color: #fff; text-decoration: none; font-weight: 700; text-transform: uppercase; border: 2px solid var(--accent-blue); }
-        .btn:hover { background-color: transparent; color: var(--accent-blue); }
+        /* --- ГЛАВНЫЙ ЭКРАН --- */
+        header {
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(5,5,5,0.3), rgba(5,5,5,0.9)), url('team.png') no-repeat top center/cover;
+            padding-top: 80px;
+        }
+        .hero-content h1 {
+            font-family: 'Oswald', sans-serif; font-size: 80px; font-weight: 700;
+            margin-bottom: 10px; text-transform: uppercase;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.8);
+            animation: slideDown 1s ease-out;
+        }
+        .hero-content h1 span { color: var(--accent-blue); text-shadow: 0 0 20px rgba(0, 85, 255, 0.6); }
+        .hero-content p {
+            font-size: 18px; margin-bottom: 40px; color: #ddd;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+            animation: fadeIn 1.5s ease-out;
+        }
+        .btn {
+            display: inline-block; padding: 15px 40px;
+            background-color: var(--accent-blue); color: #fff;
+            text-decoration: none; font-weight: 700; text-transform: uppercase;
+            border: 2px solid var(--accent-blue); border-radius: 4px;
+            position: relative; overflow: hidden;
+            transition: all 0.3s ease;
+            animation: slideUp 1s ease-out;
+        }
+        .btn:hover {
+            background-color: transparent; color: var(--accent-blue);
+            box-shadow: 0 0 20px rgba(0, 85, 255, 0.6);
+            transform: translateY(-3px);
+        }
 
+        /* --- ОБЩИЕ СЕКЦИИ --- */
         section { padding: 100px 50px; max-width: 1200px; margin: 0 auto; }
-        .section-title { font-family: 'Oswald', sans-serif; font-size: 40px; margin-bottom: 40px; text-transform: uppercase; border-left: 4px solid var(--accent-blue); padding-left: 15px; }
+        .section-title {
+            font-family: 'Oswald', sans-serif; font-size: 40px;
+            margin-bottom: 40px; text-transform: uppercase;
+            border-left: 4px solid var(--accent-blue); padding-left: 15px;
+            transition: padding-left 0.3s ease, border-color 0.3s ease;
+        }
+        .section-title:hover {
+            padding-left: 25px;
+            border-color: #00aaff;
+        }
         
+        /* --- СОСТАВ (ПОДСВЕТКА) --- */
         .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 400px)); gap: 30px; justify-content: center; }
-        .player-card { background: var(--card-bg); border: 1px solid var(--border-color); }
-        .player-img { width: 100%; height: 400px; background-size: cover; background-position: center top; }
-        .player-info { padding: 20px; text-align: center; }
-        .player-info h3 { font-family: 'Oswald', sans-serif; color: var(--accent-blue); font-size: 28px; }
-        
+        .player-card {
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 8px; overflow: hidden; position: relative;
+            transition: all 0.4s ease;
+        }
+        /* Эффект при наведении на карточку */
+        .player-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 30px rgba(0, 85, 255, 0.3); /* Синее свечение */
+        }
+        .player-img {
+            width: 100%; height: 400px; background-size: cover; background-position: center top;
+            /* Убираем черно-белый фильтр, вместо него делаем легкое затемнение */
+            filter: brightness(0.8) contrast(1.1);
+            transition: filter 0.4s ease, transform 0.4s ease;
+        }
+        .player-card:hover .player-img {
+            /* При наведении делаем фото ярким и немного увеличиваем */
+            filter: brightness(1.2) contrast(1.1) drop-shadow(0 0 15px rgba(0, 85, 255, 0.5));
+            transform: scale(1.05);
+        }
+        .player-info {
+            padding: 20px; text-align: center;
+            position: relative; z-index: 2; background: var(--card-bg);
+        }
+        .player-info h3 { font-family: 'Oswald', sans-serif; color: var(--text-main); font-size: 28px; transition: color 0.3s ease; }
+        .player-card:hover .player-info h3 { color: var(--accent-blue); }
+
+        /* --- ДОСТИЖЕНИЯ --- */
         .achievements-list { display: flex; flex-direction: column; gap: 15px; }
-        .achievement { background: var(--card-bg); padding: 30px; border: 1px solid var(--border-color); display: flex; align-items: center; gap: 20px; }
-        
-        .merch-container { display: flex; flex-wrap: wrap; background: var(--card-bg); border: 1px solid var(--border-color); align-items: center; }
-        .merch-img { width: 60%; min-width: 300px; height: auto; }
+        .achievement {
+            background: var(--card-bg); padding: 30px; border: 1px solid var(--border-color);
+            display: flex; align-items: center; gap: 20px; border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .achievement:hover {
+            border-color: var(--accent-blue);
+            transform: translateX(10px);
+            background: #1a1a1a;
+        }
+        .achievement span { transition: transform 0.3s ease; }
+        .achievement:hover span { transform: scale(1.2) rotate(10deg); }
+
+        /* --- МЕРЧ --- */
+        .merch-container {
+            display: flex; flex-wrap: wrap; background: var(--card-bg);
+            border: 1px solid var(--border-color); border-radius: 8px; align-items: center;
+            overflow: hidden; transition: box-shadow 0.3s ease;
+        }
+        .merch-container:hover { box-shadow: 0 0 30px rgba(0, 85, 255, 0.15); }
+        .merch-img { width: 60%; min-width: 300px; height: auto; transition: transform 0.5s ease; }
+        .merch-container:hover .merch-img { transform: scale(1.02); }
         .merch-text { padding: 40px; flex: 1; }
         
+        /* --- СПОНСОРЫ --- */
         .sponsors-grid { display: flex; flex-wrap: wrap; gap: 20px; }
-        .sponsor-card { background: var(--card-bg); border: 1px solid var(--border-color); padding: 30px 50px; font-family: 'Oswald', sans-serif; font-size: 24px; }
+        .sponsor-card {
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            padding: 30px 50px; font-family: 'Oswald', sans-serif; font-size: 24px;
+            border-radius: 8px; cursor: default;
+            transition: all 0.3s ease;
+        }
+        .sponsor-card:hover {
+            border-color: var(--accent-blue); color: var(--accent-blue);
+            transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0, 85, 255, 0.2);
+            background: #1a1a1a;
+        }
 
+        /* --- КОНТАКТЫ --- */
         #contact { text-align: center; border-top: 1px solid var(--border-color); }
         .socials { display: flex; justify-content: center; gap: 15px; margin-top: 30px; flex-wrap: wrap; }
-        .socials a { color: var(--text-main); text-decoration: none; border: 1px solid var(--border-color); padding: 15px 30px; font-family: 'Oswald', sans-serif; }
-        
+        .socials a {
+            color: var(--text-main); text-decoration: none;
+            border: 1px solid var(--border-color); padding: 15px 30px;
+            font-family: 'Oswald', sans-serif; border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        .socials a:hover {
+            border-color: var(--accent-blue); background: var(--accent-blue);
+            color: #fff; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0, 85, 255, 0.4);
+        }
         footer { text-align: center; padding: 30px; background: #000; border-top: 1px solid var(--border-color); font-size: 12px; color: #555; }
+
+        /* --- АНИМАЦИИ ПОЯВЛЕНИЯ (ТОЛЬКО ДЛЯ ГЛАВНОГО ЭКРАНА, БЕЗ СКРИПТОВ) --- */
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
         
+        /* --- АДАПТИВ --- */
         @media (max-width: 768px) {
             nav { flex-direction: column; padding: 10px; gap: 10px; }
             nav ul { flex-wrap: wrap; justify-content: center; gap: 10px; }
+            nav a::after { display: none; } /* Отключаем подчеркивание на мобилках */
             .hero-content h1 { font-size: 45px; }
             section { padding: 50px 20px; }
             .merch-img { width: 100%; }
             .sponsor-card { width: 100%; text-align: center; }
+            .achievement:hover { transform: none; } /* Отключаем сдвиг на мобилках */
         }
     </style>
 </head>
