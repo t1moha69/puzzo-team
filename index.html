@@ -375,7 +375,6 @@
 
     <!-- Навигация -->
     <nav>
-        <!-- Логотип теперь полностью ссылка на главную -->
         <a href="index.html" class="logo-link">
             <img src="logo.png" alt="Puzzo Team Logo" class="nav-logo">
             PUZZO <span> TEAM</span>
@@ -386,7 +385,8 @@
             <li><a href="#achievements">Достижения</a></li>
             <li><a href="#merch">Мерч</a></li>
             <li><a href="#sponsors">Спонсоры</a></li>
-            <li><a href="join.html">Вступить</a></li> <!-- Ведет на отдельную страницу -->
+            <!-- Ссылка на гугл-форму в новой вкладке -->
+            <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScpEBWa7tiQYcZBPkg11QtVTMPZitf-KBB9UaH3ODtAkbcRFg/viewform" target="_blank">Вступить</a></li>
             <li><a href="#contact">Контакты</a></li>
         </ul>
     </nav>
@@ -396,8 +396,8 @@
         <div class="hero-content">
             <h1>PUZZO <span>TEAM</span></h1>
             <p>Профессиональная киберспортивная организация. Победители Major Paris 2023.</p>
-            <!-- Кнопка ведет на отдельную страницу с формой -->
-            <a href="join.html" class="btn">Оставить заявку</a>
+            <!-- Кнопка ведет на гугл-форму в новой вкладке -->
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScpEBWa7tiQYcZBPkg11QtVTMPZitf-KBB9UaH3ODtAkbcRFg/viewform" target="_blank" class="btn">Оставить заявку</a>
         </div>
     </header>
 
@@ -477,12 +477,12 @@
     </footer>
 
     <script>
-        // Плавная прокрутка
+        // Плавная прокрутка для якорных ссылок
         document.querySelectorAll('nav a').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 const targetId = this.getAttribute('href');
-                // Если ссылка ведет на другой файл (join.html), не перехватываем клик
-                if (targetId && targetId.includes('.html')) return; 
+                // Если ссылка ведет на внешний ресурс, не перехватываем
+                if (targetId && targetId.startsWith('http')) return; 
                 
                 e.preventDefault();
                 if (targetId === '#') return;
