@@ -42,7 +42,8 @@
             backdrop-filter: blur(10px);
         }
 
-        .logo {
+        /* ИСПРАВЛЕНО: Логотип теперь одна ссылка, которая красится целиком */
+        .logo-link {
             font-family: 'Oswald', sans-serif;
             font-size: 26px;
             font-weight: 700;
@@ -51,10 +52,16 @@
             align-items: center;
             gap: 10px;
             flex-shrink: 0;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: color 0.3s;
+        }
+
+        .logo-link:hover {
+            color: var(--accent-blue);
         }
 
         .nav-logo { height: 35px; width: auto; }
-        .logo span { color: var(--accent-blue); }
         
         nav ul { 
             list-style: none; 
@@ -127,6 +134,8 @@
             transition: all 0.3s ease;
             border: 2px solid var(--accent-blue);
             cursor: pointer;
+            /* ИСПРАВЛЕНО: убираем возможные лишние пробелы в словах */
+            white-space: nowrap; 
         }
 
         .btn:hover { 
@@ -313,12 +322,6 @@
             transform: translateY(0);
         }
 
-        /* ФИКС: Отключаем анимацию для формы, чтобы она не пропадала */
-        .no-anim {
-            opacity: 1 !important;
-            transform: none !important;
-        }
-
         /* ========================================= */
         /* АДАПТИВ ПОД ТЕЛЕФОНЫ                      */
         /* ========================================= */
@@ -330,7 +333,7 @@
                 gap: 15px;
             }
             
-            .logo { font-size: 18px; gap: 5px; }
+            .logo-link { font-size: 18px; gap: 5px; }
             .nav-logo { height: 20px; }
             
             nav ul { 
@@ -349,7 +352,7 @@
             }
             .hero-content h1 { font-size: 45px; }
             .hero-content p { font-size: 14px; padding: 0 15px; }
-            .btn { padding: 12px 30px; font-size: 14px; }
+            .btn { padding: 12px 30px; font-size: 14px; white-space: normal; }
 
             .player-img {
                 filter: grayscale(0%) contrast(1.1) !important; 
@@ -374,17 +377,18 @@
 
     <!-- Навигация -->
     <nav>
-        <div class="logo">
+        <!-- Логотип теперь полностью ссылка на главную -->
+        <a href="index.html" class="logo-link">
             <img src="logo.png" alt="Puzzo Team Logo" class="nav-logo">
-            PUZZO<span> TEAM</span>
-        </div>
+            PUZZO <span> TEAM</span>
+        </a>
         <ul>
             <li><a href="#home">Главная</a></li>
             <li><a href="#team">Состав</a></li>
             <li><a href="#achievements">Достижения</a></li>
             <li><a href="#merch">Мерч</a></li>
             <li><a href="#sponsors">Спонсоры</a></li>
-            <li><a href="join.html">Вступить</a></li>
+            <li><a href="join.html">Вступить</a></li> <!-- Ведет на отдельную страницу -->
             <li><a href="#contact">Контакты</a></li>
         </ul>
     </nav>
@@ -394,8 +398,8 @@
         <div class="hero-content">
             <h1>PUZZO <span>TEAM</span></h1>
             <p>Профессиональная киберспортивная организация. Победители Major Paris 2023.</p>
-            <a href="join.html" class="btn">Оставить за
-явку</a>
+            <!-- Кнопка ведет на отдельную страницу с формой -->
+            <a href="join.html" class="btn">Оставить заявку</a>
         </div>
     </header>
 
@@ -478,8 +482,11 @@
         // Плавная прокрутка
         document.querySelectorAll('nav a').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
-                e.preventDefault();
                 const targetId = this.getAttribute('href');
+                // Если ссылка ведет на другой файл (join.html), не перехватываем клик
+                if (targetId && targetId.includes('.html')) return; 
+                
+                e.preventDefault();
                 if (targetId === '#') return;
                 const target = document.querySelector(targetId);
                 if (target) {
@@ -498,7 +505,7 @@
         const observer = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
+                    entry.classList.add('visible');
                     observer.unobserve(entry.target);
                 }
             });
