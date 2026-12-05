@@ -76,7 +76,7 @@
         }
         .section-title:hover { padding-left: 25px; border-color: #00aaff; }
         
-        /* --- СОСТАВ (Сетка на 5 карточек) --- */
+        /* --- СОСТАВ --- */
         .team-grid { 
             display: grid; 
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
@@ -154,6 +154,14 @@
             nav { flex-direction: column; padding: 10px; gap: 10px; }
             nav ul { flex-wrap: wrap; justify-content: center; gap: 10px; }
             nav a::after { display: none; }
+            
+            /* ИСПРАВЛЕНИЕ ДЛЯ ГЛАВНОГО ЭКРАНА НА ТЕЛЕФОНЕ */
+            header {
+                background-position: center 25%; /* Фокус чуть выше, чтобы лица были видны */
+                height: 80vh; 
+                padding-top: 100px;
+            }
+            
             .hero-content h1 { font-size: 45px; }
             section { padding: 50px 20px; }
             .merch-img { width: 100%; }
@@ -188,11 +196,9 @@
         </div>
     </header>
 
-    <!-- СОСТАВ (Всего 5 карточек: Zhorik, Pozzi и 3 места) -->
     <section id="team">
         <h2 class="section-title">Наш Состав</h2>
         <div class="team-grid">
-            <!-- Основной состав -->
             <div class="player-card">
                 <div class="player-img" style="background-image: url('zhorik.png');"></div>
                 <div class="player-info"><h3>Zhorik</h3><p>Captain / IGL</p></div>
@@ -201,24 +207,21 @@
                 <div class="player-img" style="background-image: url('pozzi.png');"></div>
                 <div class="player-info"><h3>Pozzi</h3><p>Rifler</p></div>
             </div>
-            
-            <!-- 3 места под новых игроков (завтра загрузишь player3.png, player4.png, player5.png) -->
             <div class="player-card">
                 <div class="player-img" style="background-image: url('player3.png');"></div>
-                <div class="player-info"><h3>Игрок 3</h3><p>Роль (напр. Sniper)</p></div>
+                <div class="player-info"><h3>Игрок 3</h3><p>Роль</p></div>
             </div>
             <div class="player-card">
                 <div class="player-img" style="background-image: url('player4.png');"></div>
-                <div class="player-info"><h3>Игрок 4</h3><p>Роль (напр. Support)</p></div>
+                <div class="player-info"><h3>Игрок 4</h3><p>Роль</p></div>
             </div>
             <div class="player-card">
                 <div class="player-img" style="background-image: url('player5.png');"></div>
-                <div class="player-info"><h3>Игрок 5</h3><p>Роль (напр. Coach)</p></div>
+                <div class="player-info"><h3>Игрок 5</h3><p>Роль</p></div>
             </div>
         </div>
     </section>
 
-    <!-- ДОСТИЖЕНИЯ -->
     <section id="achievements">
         <h2 class="section-title">Наши Победы</h2>
         <div class="achievements-list">
@@ -245,7 +248,6 @@
         </div>
     </section>
 
-    <!-- МЕРЧ -->
     <section id="merch">
         <h2 class="section-title">Официальный Мерч</h2>
         <div class="merch-container">
@@ -253,13 +255,11 @@
             <div class="merch-text">
                 <h3>Игровая джерси 2026</h3>
                 <p>Официальная форма Puzzo Team. Черно-синий дизайн.</p>
-                <!-- Кнопка "Купить" чуть ниже и ведет в твой ТГ -->
                 <a href="https://t.me/Puzzo_Team" target="_blank" class="btn" style="padding: 10px 20px;">Купить</a>
             </div>
         </div>
     </section>
 
-    <!-- СПОНСОРЫ -->
     <section id="sponsors">
         <h2 class="section-title">Наши Партнеры</h2>
         <div class="sponsors-grid">
@@ -270,7 +270,6 @@
         </div>
     </section>
 
-    <!-- КОНТАКТЫ (Только Telegram) -->
     <section id="contact">
         <h2 class="section-title">Свяжитесь с нами</h2>
         <div class="socials">
