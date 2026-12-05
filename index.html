@@ -31,8 +31,9 @@
             text-decoration: none; color: var(--text-main); transition: all 0.3s ease;
         }
         .logo-link:hover { color: var(--accent-blue); text-shadow: 0 0 10px rgba(0, 85, 255, 0.5); }
-        .nav-logo { height: 35px; transition: transform 0.3s ease; }
-        .logo-link:hover .nav-logo { transform: scale(1.1); }
+        
+        /* Убрали картинку логотипа из навигации, чтобы не было черного квадрата */
+        .nav-logo { display: none; }
         
         nav ul { list-style: none; display: flex; gap: 30px; }
         nav a {
@@ -147,17 +148,17 @@
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes slideUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
         
-        /* --- АДАПТИВ --- */
+        /* --- АДАПТИВ ДЛЯ ТЕЛЕФОНОВ (ГЛАВНОЕ ИСПРАВЛЕНИЕ) --- */
         @media (max-width: 768px) {
             nav { flex-direction: column; padding: 10px; gap: 8px; }
             nav ul { flex-wrap: wrap; justify-content: center; gap: 10px; }
             nav a::after { display: none; }
             
-            /* ИСПРАВЛЕНО: Настраиваем фон под мобилки */
+            /* Исправление главного экрана: делаем его ниже и сдвигаем фон вниз */
             header {
-                height: 65vh; /* Уменьшили высоту, чтобы не было пустоты */
-                background-position: center 15%; /* Сместили фокус ниже, чтобы лица были видны под меню */
-                padding-top: 100px; /* Место под фиксированное меню */
+                height: 70vh; /* Высота блока, чтобы не было пустоты */
+                background-position: center 35%; /* Фон сдвигается вниз, открывая лица под меню */
+                padding-top: 120px; /* Отступ сверху, чтобы текст не наезжал на лица */
             }
             
             .hero-content h1 { font-size: 45px; }
@@ -174,8 +175,8 @@
 <body>
 
     <nav>
+        <!-- Убрал картинку логотипа, оставил только текст -->
         <a href="index.html" class="logo-link">
-            <img src="logo.png" alt="Logo" class="nav-logo">
             PUZZO <span>TEAM</span>
         </a>
         <ul>
