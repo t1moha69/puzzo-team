@@ -121,8 +121,6 @@
         .merch-container:hover .merch-img { transform: scale(1.02); }
         .merch-text { padding: 40px; flex: 1; }
         .merch-text h3 { font-family: 'Oswald', sans-serif; font-size: 32px; text-transform: uppercase; margin-bottom: 15px; }
-        
-        /* Кнопка "Купить" чуть пониже */
         .merch-text .btn { margin-top: 20px; }
 
         /* --- СПОНСОРЫ --- */
@@ -151,18 +149,21 @@
         
         /* --- АДАПТИВ --- */
         @media (max-width: 768px) {
-            nav { flex-direction: column; padding: 10px; gap: 10px; }
+            nav { flex-direction: column; padding: 10px; gap: 8px; }
             nav ul { flex-wrap: wrap; justify-content: center; gap: 10px; }
             nav a::after { display: none; }
             
-            /* ИСПРАВЛЕНИЕ ДЛЯ ГЛАВНОГО ЭКРАНА НА ТЕЛЕФОНЕ */
+            /* ИСПРАВЛЕНО: Настраиваем фон под мобилки */
             header {
-                background-position: center 25%; /* Фокус чуть выше, чтобы лица были видны */
-                height: 80vh; 
-                padding-top: 100px;
+                height: 65vh; /* Уменьшили высоту, чтобы не было пустоты */
+                background-position: center 15%; /* Сместили фокус ниже, чтобы лица были видны под меню */
+                padding-top: 100px; /* Место под фиксированное меню */
             }
             
             .hero-content h1 { font-size: 45px; }
+            .hero-content p { font-size: 14px; padding: 0 15px; }
+            .btn { padding: 12px 30px; font-size: 14px; }
+            
             section { padding: 50px 20px; }
             .merch-img { width: 100%; }
             .sponsor-card { width: 100%; text-align: center; }
